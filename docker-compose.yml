@@ -1,0 +1,65 @@
+services:
+  users-api:
+    build:
+      context: ./users-api
+      dockerfile: Dockerfile
+    container_name: users-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/data/users.db
+    volumes:
+      - users_sqlite_data:/data
+    restart: unless-stopped
+
+  auth-api:
+    build:
+      context: ./auth-api
+      dockerfile: Dockerfile
+    container_name: auth-api
+    ports:
+      - "8001:8001"
+    environment:
+      - PORT=8001
+      - DB_PATH=/data/auth.db
+    volumes:
+      - auth_sqlite_data:/data
+    restart: unless-stopped
+
+  orders-api:
+    build:
+      context: ./orders-api
+      dockerfile: Dockerfile
+    container_name: orders-api
+    ports:
+      - "8002:8002"
+    environment:
+      - PORT=8002
+      - DB_PATH=/data/orders.db
+    volumes:
+      - orders_sqlite_data:/data
+    restart: unless-stopped
+
+  products-api:
+    build:
+      context: ./products-api
+      dockerfile: Dockerfile
+    container_name: products-api
+    ports:
+      - "8003:8003"
+    environment:
+      - PORT=8003
+      - DB_PATH=/data/products.db
+    volumes:
+      - products_sqlite_data:/data
+    restart: unless-stopped
+
+volumes:
+  users_sqlite_data:
+    name: users_sqlite_data
+  auth_sqlite_data:
+    name: auth_sqlite_data
+  orders_sqlite_data:
+    name: orders_sqlite_data
+  products_sqlite_data:
+    name: products_sqlite_data

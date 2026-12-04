@@ -1,0 +1,20 @@
+# Dependencias y compilados locales
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+target/
+orders-api/orders-api
+orders-api/orders-api.exe
+
+# Bases de datos locales temporales
+*.db
+*.db-journal
+*.db-wal
+
+# Entorno e IDE
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
